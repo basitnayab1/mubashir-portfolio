@@ -226,7 +226,7 @@ export const memberProfiles: Record<ProfileId, MemberProfile> = {
     email: 'mubashirmuneer1228@gmail.com',
     avatarImg: '/assets/mubashir-cutout-420.webp',
     links: {
-      linkedin: 'https://linkedin.com/in/muhammad-mubashir-muneer',
+      linkedin: 'https://www.linkedin.com/in/mubashir-muneer-b3b6a6291',
     },
     resumePdf: '/assets/resumes/mubashir-procurement.pdf',
     portrait: {
