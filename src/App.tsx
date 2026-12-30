@@ -18,6 +18,7 @@ import Skills from './components/Skills';
 import Achievements from './components/Achievements';
 import ResumeSection from './components/ResumeViewer';
 import DroneSection from './components/DroneSection';
+import SupplyChainSection from './components/SupplyChainSection';
 import FinalCTA from './components/FinalCTA';
 import { EASE } from './components/fx';
 
@@ -103,6 +104,7 @@ function Series() {
           <main>
             <Hero key={`hero-${profileId}`} onPlay={() => setPlaying(true)} onResume={() => setResumeOpen(true)} onRecruiterView={() => setRecruiterOpen(true)} profileId={profileId} />
             <ContinueWatching order={order} />
+            <SupplyChainSection />
             {order.map((id) => (
               <Scene key={`${profileId}-${id}`} id={id} className={id === 'originals' ? '!py-0 sm:!py-0' : ''}>
                 {sections[id]}
