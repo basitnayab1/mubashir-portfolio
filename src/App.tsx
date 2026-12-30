@@ -25,6 +25,7 @@ import { EASE } from './components/fx';
 const PlayIntro = lazy(() => import('./components/PlayIntro'));
 const ProjectModal = lazy(() => import('./components/ProjectModal'));
 const ResumeModal = lazy(() => import('./components/ResumeModal'));
+const RecruiterViewModal = lazy(() => import('./components/RecruiterViewModal'));
 
 type Stage = 'opening' | 'profiles' | 'home';
 
@@ -42,6 +43,7 @@ function Series() {
   const [playing, setPlaying] = useState(false);
   const [project, setProject] = useState<Project | null>(null);
   const [resumeOpen, setResumeOpen] = useState(false);
+  const [recruiterOpen, setRecruiterOpen] = useState(false);
   const { scrollTo, lock, unlock } = useSmoothScroll();
 
   const currentProfile = mubashirViewerProfile;
@@ -99,7 +101,7 @@ function Series() {
         <motion.div initial={{ opacity: 0, scale: 1.03, filter: 'blur(10px)' }} animate={{ opacity: 1, scale: 1, filter: 'blur(0px)' }} transition={{ duration: 1, ease: EASE }}>
           <Navbar order={order} profileId={profileId} onSwitch={pickProfile} />
           <main>
-            <Hero key={`hero-${profileId}`} onPlay={() => setPlaying(true)} onResume={() => setResumeOpen(true)} profileId={profileId} />
+            <Hero key={`hero-${profileId}`} onPlay={() => setPlaying(true)} onResume={() => setResumeOpen(true)} onRecruiterView={() => setRecruiterOpen(true)} profileId={profileId} />
             <ContinueWatching order={order} />
             {order.map((id) => (
               <Scene key={`${profileId}-${id}`} id={id} className={id === 'originals' ? '!py-0 sm:!py-0' : ''}>
@@ -116,6 +118,7 @@ function Series() {
         <AnimatePresence>{playing && <PlayIntro key={`intro-${profileId}`} profileId={profileId} onClose={closeIntro} />}</AnimatePresence>
         <AnimatePresence>{project && <ProjectModal key="project" project={project} onClose={closeProject} onSwitch={setProject} />}</AnimatePresence>
         <AnimatePresence>{resumeOpen && <ResumeModal key={`resume-${profileId}`} profileId={profileId} onClose={closeResume} />}</AnimatePresence>
+        <AnimatePresence>{recruiterOpen && <RecruiterViewModal key="recruiter" profileId={profileId} onClose={() => setRecruiterOpen(false)} />}</AnimatePresence>
       </Suspense>
     </LayoutGroup>
   );

@@ -6,7 +6,6 @@ import { hasWebGL, useFinePointer, useMedia, useReducedMotionPref } from '../hoo
 import type { HeroChip } from '../three/HeroScene';
 import { useSmoothScroll } from '../hooks/smoothScroll';
 import { EASE, Magnetic, Particles } from './fx';
-import { SeriesMark } from './Poster';
 
 // 3D object behind the portrait; three.js loads only on tablet/desktop with WebGL
 const HeroScene = lazy(() => import('../three/HeroScene'));
@@ -24,7 +23,7 @@ const item = {
   show: { opacity: 1, y: 0, filter: 'blur(0px)', transition: { duration: 0.9, ease: EASE } },
 };
 
-export default function Hero({ onPlay, onResume, profileId }: { onPlay: () => void; onResume: () => void; profileId: ProfileId }) {
+export default function Hero({ onRecruiterView, profileId }: { onPlay?: () => void; onResume?: () => void; onRecruiterView: () => void; profileId: ProfileId }) {
   const ref = useRef<HTMLElement>(null);
   const fine = useFinePointer();
   const reduced = useReducedMotionPref();
@@ -52,12 +51,6 @@ export default function Hero({ onPlay, onResume, profileId }: { onPlay: () => vo
 
   const md = useMedia('(min-width: 768px)');
   const scene3d = md && hasWebGL();
-
-  const meta = [
-    p.role,
-    `${p.projects.length} Productions`,
-    `${p.achievements.length} Milestones`,
-  ];
 
   const floating = [
     { text: 'AED 25M+ Sales (2026)', sub: 'Semi-Gov Tenders (Dubai)', pos: 'left-[2%] top-[30%]', depth: 1 },
@@ -180,75 +173,74 @@ export default function Hero({ onPlay, onResume, profileId }: { onPlay: () => vo
         initial="hidden"
         animate="show"
       >
-        <motion.div variants={item} className="mb-3 text-lg flex items-center gap-3">
-          <SeriesMark />
-          <span className="rounded-full px-2.5 py-0.5 text-[10px] font-bold tracking-widest text-white" style={{ backgroundColor: p.color }}>
+        <motion.div variants={item} className="mb-3 flex flex-wrap items-center gap-2.5">
+          <span className="rounded-full border border-crimson-2/40 bg-crimson/15 px-3 py-1 text-[10px] font-bold uppercase tracking-[0.2em] text-crimson-2">
             {p.badge}
           </span>
+          <span className="text-xs font-medium tracking-[0.14em] text-mist uppercase">{p.location}</span>
         </motion.div>
-        <motion.h1 variants={item} className="font-display leading-[0.82] tracking-[0.02em] text-bone" style={{ fontSize: 'clamp(3.8rem, 11vw, 9.5rem)' }}>
-          <span className="shimmer-text">{p.firstName}</span>
+        <motion.h1 variants={item} className="font-display leading-[0.86] tracking-[0.02em] text-bone" style={{ fontSize: 'clamp(2.8rem, 7.5vw, 6.2rem)' }}>
+          <span className="shimmer-text">{p.fullName}</span>
         </motion.h1>
-        <motion.p variants={item} className="mt-1 font-sans text-xs font-bold tracking-[0.22em] text-crimson-2 sm:text-base sm:tracking-[0.5em]">
-          {p.seriesTag}
+        <motion.p variants={item} className="mt-2 font-sans text-base font-bold tracking-[0.14em] text-crimson-2 sm:text-xl">
+          {p.role}
         </motion.p>
 
-        <motion.div variants={item} className="mt-5 flex flex-wrap items-center gap-x-3 gap-y-2 text-[13px] font-medium text-mist">
-          <span className="rounded border border-white/25 px-2 py-0.5 text-[10px] font-bold tracking-wider text-bone">
-            {p.badge}
-          </span>
-          {meta.map((m, i) => (
-            <span key={m} className="flex items-center gap-3">
-              {i > 0 && <span className="h-1 w-1 rounded-full bg-smoke" />}
-              {m}
-            </span>
+        {/* 3 Key Results */}
+        <motion.div variants={item} className="mt-5 grid grid-cols-3 gap-2.5 sm:gap-3.5 max-w-xl">
+          {[
+            { val: 'AED 25M+', label: '2026 Sales (Team of 6)' },
+            { val: '~70–80%', label: 'Tender Win Rate' },
+            { val: 'AED 3.5M', label: 'Largest Tender Won' },
+          ].map((stat) => (
+            <div key={stat.label} className="rounded-xl border border-white/10 bg-ink-2/85 p-3 backdrop-blur">
+              <p className="font-display text-xl tracking-wide text-crimson-2 sm:text-3xl">{stat.val}</p>
+              <p className="mt-0.5 text-[11px] leading-snug text-mist sm:text-xs">{stat.label}</p>
+            </div>
           ))}
         </motion.div>
 
-        <motion.p variants={item} className="mt-4 text-[11px] font-semibold uppercase tracking-[0.14em] text-bone/90 sm:text-xs sm:tracking-[0.34em]">
-          {p.tagline.join(' • ')}
-        </motion.p>
-
-        <motion.p variants={item} className="mt-4 max-w-xl text-sm leading-relaxed text-bone/80 sm:text-base">
+        <motion.p variants={item} className="mt-4 max-w-xl text-sm leading-relaxed text-bone/85 sm:text-base">
           {p.intro}
         </motion.p>
 
         <motion.div variants={item} className="mt-6 flex flex-wrap items-center gap-2.5 sm:mt-8 sm:gap-3">
           <Magnetic>
-            <button
-              type="button"
-              data-cursor="play"
-              onClick={onPlay}
-              className="flex min-h-11 items-center gap-2.5 rounded-md bg-bone px-4 py-2.5 text-sm font-bold text-ink transition hover:bg-white sm:min-h-12 sm:gap-3 sm:px-8 sm:py-3 sm:text-[15px]"
+            <a
+              href={p.resumePdf ?? '/assets/resumes/mubashir-procurement.pdf'}
+              download="Muhammad_Mubashir_Procurement.pdf"
+              data-cursor="link"
+              className="flex min-h-11 items-center gap-2 rounded-md bg-crimson px-5 py-2.5 text-sm font-bold text-ink transition hover:bg-crimson-2 sm:min-h-12 sm:px-7 sm:py-3 sm:text-[15px]"
             >
-              <span className="text-lg">▶</span> Play Intro
-            </button>
+              Download CV
+            </a>
+          </Magnetic>
+          <Magnetic>
+            <a
+              href={`mailto:${p.email}?subject=${encodeURIComponent(`Procurement Opportunity — ${p.fullName}`)}`}
+              data-cursor="link"
+              className="glass flex min-h-11 items-center gap-2 rounded-md px-5 py-2.5 text-sm font-semibold text-bone transition hover:border-crimson-2/60 hover:bg-white/10 sm:min-h-12 sm:px-7 sm:py-3 sm:text-[15px]"
+            >
+              Contact
+            </a>
           </Magnetic>
           <Magnetic>
             <button
               type="button"
-              onClick={() => scrollTo('#originals')}
-              className="glass flex min-h-11 items-center gap-2.5 rounded-md px-4 py-2.5 text-sm font-semibold text-bone transition hover:bg-white/15 sm:min-h-12 sm:gap-3 sm:px-8 sm:py-3 sm:text-[15px]"
+              data-cursor="view"
+              onClick={onRecruiterView}
+              className="glass flex min-h-11 items-center gap-2 rounded-md border border-crimson-2/40 px-4 py-2.5 text-sm font-semibold text-crimson-2 transition hover:bg-crimson/15 sm:min-h-12 sm:px-6 sm:py-3 sm:text-[15px]"
             >
-              <span className="text-xl leading-none">＋</span> Featured Work
-            </button>
-          </Magnetic>
-          <Magnetic>
-            <button
-              type="button"
-              onClick={onResume}
-              className="glass flex min-h-11 items-center gap-2.5 rounded-md px-4 py-2.5 text-sm font-semibold text-bone transition hover:bg-white/15 sm:min-h-12 sm:gap-3 sm:px-5 sm:py-3 sm:text-[15px]"
-            >
-              <span className="text-sm">☰</span> Dossier
+              Recruiter view
             </button>
           </Magnetic>
           <button
             type="button"
             onClick={() => scrollTo('#about')}
-            aria-label="More info"
-            className="flex h-12 w-12 items-center justify-center rounded-full border border-white/30 text-lg text-bone transition hover:border-bone hover:bg-white/10"
+            aria-label="Scroll to overview"
+            className="flex h-11 w-11 items-center justify-center rounded-full border border-white/25 text-base text-bone transition hover:border-crimson-2 hover:text-crimson-2 sm:h-12 sm:w-12"
           >
-            ⓘ
+            ↓
           </button>
         </motion.div>
       </motion.div>
