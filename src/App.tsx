@@ -28,6 +28,7 @@ const PlayIntro = lazy(() => import('./components/PlayIntro'));
 const ProjectModal = lazy(() => import('./components/ProjectModal'));
 const ResumeModal = lazy(() => import('./components/ResumeModal'));
 const RecruiterViewModal = lazy(() => import('./components/RecruiterViewModal'));
+const SupplierScorecard = lazy(() => import('./components/SupplierScorecard'));
 
 type Stage = 'opening' | 'profiles' | 'home';
 
@@ -107,6 +108,9 @@ function Series() {
             <ContinueWatching order={order} />
             <SupplyChainSection />
             <BidComparison />
+            <Suspense fallback={null}>
+              <SupplierScorecard />
+            </Suspense>
             {order.map((id) => (
               <Scene key={`${profileId}-${id}`} id={id} className={id === 'originals' ? '!py-0 sm:!py-0' : ''}>
                 {sections[id]}
