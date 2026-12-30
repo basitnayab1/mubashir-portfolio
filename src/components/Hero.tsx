@@ -13,8 +13,7 @@ const HeroScene = lazy(() => import('../three/HeroScene'));
 /** Chip positions (percent of the visual box) for the 3D scene's labels, in the same order as `floating`. */
 const CHIP_SPOTS: Omit<HeroChip, 'text' | 'sub'>[] = [
   { x: 6, y: 24, align: 'left' },
-  { x: 98, y: 16, align: 'right' },
-  { x: 97, y: 66, align: 'right' },
+  { x: 98, y: 66, align: 'right' },
 ];
 
 const container = { hidden: {}, show: { transition: { staggerChildren: 0.09, delayChildren: 0.25 } } };
@@ -53,9 +52,8 @@ export default function Hero({ onRecruiterView, profileId }: { onPlay?: () => vo
   const scene3d = md && hasWebGL();
 
   const floating = [
-    { text: 'AED 25M+ Sales (2026)', sub: 'Semi-Gov Tenders (Dubai)', pos: 'left-[2%] top-[30%]', depth: 1 },
-    { text: 'DJI Dock 3 Certified', sub: 'Enterprise UAV Pilot', pos: 'right-[0%] top-[18%]', depth: -1 },
-    { text: 'Customs & Logistics', sub: 'Handled product approval documentation (SIRA, MOFA, MOIAT, DCAA, GCAA)', pos: 'right-[4%] bottom-[24%]', depth: 0.6 },
+    { text: 'AED 25M+ Sales (2026)', sub: 'Semi-Gov Tenders (Dubai)', pos: 'left-[2%] top-[28%]', depth: 1 },
+    { text: 'Customs & Logistics', sub: 'Product Approval Docs', pos: 'right-[2%] bottom-[24%]', depth: 0.6 },
   ];
 
   return (
@@ -144,7 +142,7 @@ export default function Hero({ onRecruiterView, profileId }: { onPlay?: () => vo
               srcSet={p.portrait.srcSet}
               sizes="(max-width: 1024px) 100vw, 54vw"
               alt={p.portrait.alt}
-              className="absolute bottom-0 left-1/2 h-full w-auto max-w-none -translate-x-1/2 object-contain object-bottom drop-shadow-[0_30px_60px_rgba(0,0,0,0.6)] [mask-image:linear-gradient(to_bottom,black_62%,transparent_97%)]"
+              className="absolute bottom-0 left-1/2 z-[1] h-full w-auto max-w-none -translate-x-1/2 object-contain object-bottom drop-shadow-[0_30px_60px_rgba(0,0,0,0.6)] [mask-image:linear-gradient(to_bottom,black_62%,transparent_97%)]"
             />
           )}
           {/* rim light on image edge */}
@@ -167,44 +165,44 @@ export default function Hero({ onRecruiterView, profileId }: { onPlay?: () => vo
 
       {/* copy */}
       <motion.div
-        className="gutter relative z-[4] flex min-h-[100svh] flex-col justify-end pb-12 pt-[48svh] sm:pb-20 sm:pt-[54svh] lg:max-w-[52vw] lg:justify-center lg:pb-0 lg:pt-24"
+        className="gutter relative z-[4] flex min-h-[100svh] flex-col justify-end pb-10 pt-[44svh] sm:pb-14 sm:pt-[50svh] lg:max-w-[52vw] lg:justify-center lg:pb-12 lg:pt-20"
         style={{ y: textY, opacity: fade }}
         variants={container}
         initial="hidden"
         animate="show"
       >
-        <motion.div variants={item} className="mb-3 flex flex-wrap items-center gap-2.5">
+        <motion.div variants={item} className="mb-2 flex flex-wrap items-center gap-2.5">
           <span className="rounded-full border border-crimson-2/40 bg-crimson/15 px-3 py-1 text-[10px] font-bold uppercase tracking-[0.2em] text-crimson-2">
             {p.badge}
           </span>
           <span className="text-xs font-medium tracking-[0.14em] text-mist uppercase">{p.location}</span>
         </motion.div>
-        <motion.h1 variants={item} className="font-display leading-[0.86] tracking-[0.02em] text-bone" style={{ fontSize: 'clamp(2.8rem, 7.5vw, 6.2rem)' }}>
+        <motion.h1 variants={item} className="font-display leading-[0.88] tracking-[0.02em] text-bone" style={{ fontSize: 'clamp(2.35rem, 4.9vw, 4.6rem)' }}>
           <span className="shimmer-text">{p.fullName}</span>
         </motion.h1>
-        <motion.p variants={item} className="mt-2 font-sans text-base font-bold tracking-[0.14em] text-crimson-2 sm:text-xl">
+        <motion.p variants={item} className="mt-1.5 font-sans text-base font-bold tracking-[0.12em] text-crimson-2 sm:text-lg">
           {p.role}
         </motion.p>
 
         {/* 3 Key Results */}
-        <motion.div variants={item} className="mt-5 grid max-w-xl grid-cols-3 gap-2 sm:gap-3.5">
+        <motion.div variants={item} className="mt-4 grid max-w-xl grid-cols-3 gap-2 sm:gap-3">
           {[
             { val: 'AED 25M+', label: '2026 Sales (Team of 6)' },
             { val: '~70–80%', label: 'Tender Win Rate' },
             { val: 'AED 3.5M', label: 'Largest Tender Won' },
           ].map((stat) => (
             <div key={stat.label} className="rounded-xl border border-white/10 bg-ink-2/85 p-2.5 backdrop-blur sm:p-3">
-              <p className="font-display text-lg tracking-wide text-crimson-2 sm:text-3xl">{stat.val}</p>
+              <p className="font-display text-lg tracking-wide text-crimson-2 sm:text-2xl lg:text-3xl">{stat.val}</p>
               <p className="mt-0.5 text-[10px] leading-snug text-mist sm:text-xs">{stat.label}</p>
             </div>
           ))}
         </motion.div>
 
-        <motion.p variants={item} className="mt-4 max-w-xl text-sm leading-relaxed text-bone/85 sm:text-base">
+        <motion.p variants={item} className="mt-3 max-w-xl text-sm leading-relaxed text-bone/85 sm:text-[15px]">
           {p.intro}
         </motion.p>
 
-        <motion.div variants={item} className="mt-6 flex flex-wrap items-center gap-2.5 sm:mt-8 sm:gap-3">
+        <motion.div variants={item} className="mt-5 flex flex-wrap items-center gap-2.5 sm:gap-3">
           <Magnetic>
             <a
               href={p.resumePdf ?? '/assets/resumes/mubashir-procurement.pdf'}

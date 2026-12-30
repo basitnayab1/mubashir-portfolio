@@ -18,7 +18,7 @@ export default function ContinueWatching({ order }: { order: SectionId[] }) {
   const rail = useRef<HTMLDivElement>(null);
 
   return (
-    <section aria-labelledby="continue-title" className="relative z-10 -mt-10 pb-10 sm:-mt-16">
+    <section aria-labelledby="continue-title" className="relative z-10 pt-8 pb-10 sm:pt-12">
       <div className="gutter mb-4 flex items-end justify-between">
         <RevealText as="h2" text="Portfolio Overview" className="font-sans text-lg font-semibold tracking-tight text-bone sm:text-2xl" />
         <span className="hidden text-xs text-smoke sm:block">Jump directly to any section</span>

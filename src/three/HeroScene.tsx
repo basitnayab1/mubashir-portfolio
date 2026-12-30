@@ -160,7 +160,7 @@ export default function HeroScene({ kind, color, chips }: { kind: ProfileId; col
         camera={{ fov: 40, position: [0, 0.4, 9] }}
         dpr={[1, 1.6]}
         gl={{ antialias: true, alpha: true, powerPreference: 'high-performance' }}
-        style={{ position: 'absolute', inset: 0 }}
+        style={{ position: 'absolute', inset: 0, zIndex: 0 }}
       >
         <ambientLight intensity={0.5} />
         <directionalLight position={[3, 4, 5]} intensity={1.8} />
@@ -168,7 +168,7 @@ export default function HeroScene({ kind, color, chips }: { kind: ProfileId; col
         <Rig color={c} anchors={anchors} onProject={onProject} />
       </Canvas>
       {/* leader lines + chips (tablet and desktop) */}
-      <div className="absolute inset-0 hidden md:block">
+      <div className="pointer-events-none absolute inset-0 z-20 hidden md:block">
         <svg className="absolute inset-0 h-full w-full overflow-visible">
           {chips.map((ch, i) => (
             <g key={ch.text}>
