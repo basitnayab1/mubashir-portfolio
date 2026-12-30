@@ -20,6 +20,7 @@ import ResumeSection from './components/ResumeViewer';
 import DroneSection from './components/DroneSection';
 import SupplyChainSection from './components/SupplyChainSection';
 import BidComparison from './components/BidComparison';
+import CommandMenu from './components/CommandMenu';
 import FinalCTA from './components/FinalCTA';
 import { EASE } from './components/fx';
 
@@ -29,7 +30,6 @@ const ProjectModal = lazy(() => import('./components/ProjectModal'));
 const ResumeModal = lazy(() => import('./components/ResumeModal'));
 const RecruiterViewModal = lazy(() => import('./components/RecruiterViewModal'));
 const SupplierScorecard = lazy(() => import('./components/SupplierScorecard'));
-const CommandMenu = lazy(() => import('./components/CommandMenu'));
 
 type Stage = 'opening' | 'profiles' | 'home';
 
@@ -55,13 +55,14 @@ function Series() {
 
   useEffect(() => {
     const onKey = (e: KeyboardEvent) => {
-      if ((e.ctrlKey || e.metaKey) && e.key.toLowerCase() === 'k') {
+      if ((e.ctrlKey || e.metaKey) && (e.key.toLowerCase() === 'k' || e.code === 'KeyK')) {
         e.preventDefault();
+        e.stopPropagation();
         setCommandOpen((v) => !v);
       }
     };
-    window.addEventListener('keydown', onKey);
-    return () => window.removeEventListener('keydown', onKey);
+    window.addEventListener('keydown', onKey, { capture: true });
+    return () => window.removeEventListener('keydown', onKey, { capture: true });
   }, []);
 
   const currentProfile = mubashirViewerProfile;

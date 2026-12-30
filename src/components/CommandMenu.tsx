@@ -21,7 +21,8 @@ export default function CommandMenu({
   onOpenRecruiter: () => void;
   profileId?: ProfileId;
 }) {
-  useScrollLock(true);
+  const [locked, setLocked] = useState(true);
+  useScrollLock(locked);
   const p = getProfile(profileId);
   const { scrollTo } = useSmoothScroll();
   const [query, setQuery] = useState('');
@@ -34,8 +35,9 @@ export default function CommandMenu({
 
   const items: CommandItem[] = useMemo(() => {
     const jump = (target: string, offset = -64) => {
+      setLocked(false);
       onClose();
-      scrollTo(target, { offset });
+      window.setTimeout(() => scrollTo(target, { offset }), 20);
     };
     return [
       {
