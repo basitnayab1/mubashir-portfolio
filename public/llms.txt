@@ -1,0 +1,73 @@
+# Muhammad Mubashir Muneer — Procurement Team Lead
+
+> Portfolio & Executive Dossier: https://mubashir.cinetrio.com/
+
+## Profile
+- **Name:** Muhammad Mubashir Muneer
+- **Title:** Procurement Team Lead
+- **Location:** Dubai / Abu Dhabi, UAE
+- **Email:** mubashirmuneer1228@gmail.com
+- **LinkedIn:** https://www.linkedin.com/in/mubashir-muneer-b3b6a6291
+- **Status:** UAE Freelance Visa, Valid UAE Driving License, English (Fluent), Urdu (Native), Punjabi (Native)
+
+## Verified Key Results
+- **Team Leadership:** Leading a procurement team of 6 at Technoai FZE LLC
+- **Sales Impact:** AED 25M+ in sales in 2026
+- **Tender Win Rate:** ~70%–80% across competitive Dubai semi-government tenders
+- **Largest Single Tender:** AED 3.5M
+
+## Summary
+Procurement Team Lead at Technoai FZE LLC in Dubai, UAE, leading a team of 6 that achieved AED 25M+ in sales in 2026. Nearly 3 years of procurement experience in strategic sourcing, semi-government RFQ/tender operations (~70–80% win rate, largest tender AED 3.5M), Odoo Enterprise ERP, and import/export compliance.
+
+## Work Experience
+1. **Procurement Team Lead — Technoai FZE LLC** (Dubai, UAE | June 2025 – Present)
+   - Lead a high-performing procurement team of 6 that achieved AED 25M+ sales in 2026.
+   - Manage the complete procurement cycle from initial RFQ to final delivery, including day-to-day and project-based purchasing.
+   - Source international and local suppliers, managing competitive tenders, RFQs, and RFPs for semi-government clients in Dubai with a 70–80% win rate.
+   - Coordinate with logistics, warehousing, and finance on delivery milestones, payment terms, and import/export compliance using Odoo ERP.
+   - Maintain live RFQ logs, procurement trackers, and supplier performance scorecards ensuring strict adherence to internal approval workflows.
+
+2. **Procurement Officer & DJI Enterprise Sales Representative — Technoai FZE LLC / Aerotel FZCO** (Dubai, UAE | Feb 2024 – May 2025)
+   - Worked as an Authorized ASC Dealer Partner for DJI Enterprise drones, executing client demonstrations, product positioning, and technical support.
+   - Delivered consultative drone solutions for public safety, thermal mapping, surveillance, and industrial inspection sectors.
+   - Prepared, issued, and analyzed complex RFQs/RFPs to select best-value suppliers and negotiated high-value equipment supply contracts.
+   - Coordinated international air and sea shipments, customs clearance, and regulatory product approvals from SIRA, MOFA, MOIAT, DCAA, and GCAA.
+   - Created and tracked Purchase Orders (POs) and inventory movement in Odoo ERP, driving cost control and eliminating shipment bottlenecks.
+
+3. **Logistics Coordinator — Aerotel FZCO** (Dubai, UAE | Aug 2023 – Dec 2023)
+   - Prepared Bills of Entry (BOE) with precision verification of item weights, values, quantities, HS codes, POL, POD, and AWB/BOL for customs clearance.
+   - Handled specialized government approvals (SIRA, MOFA, MOIAT, DCAA, GCAA) and End-User Letters for restricted electronic and UAV goods.
+   - Managed air and sea freight forwarding companies for heavy-cargo consignments, negotiating rates and securing proactive delivery tracking.
+   - Monitored stock levels and storage layouts to prevent stockouts and streamline warehouse dispatch.
+
+4. **Data Operator & Procurement Support — Dukkantek LLC** (Dubai, UAE | Dec 2022 – July 2023)
+   - Accurately entered and audited high volumes of item data for machine learning detection models with rigorous quality benchmarks.
+   - Procured project-related hardware, managed supplier coordination, and processed POs, SOs, invoices, and delivery notes.
+
+## Key Initiatives
+- **AED 25M+ Semi-Gov Tender Engine (2026):** Structured RFQ-to-delivery pipeline managing AED 25M+ sales in 2026, ~70–80% tender win rate, AED 3.5M largest tender, 6 staff led.
+- **Odoo ERP & Vendor Scorecards (2025):** End-to-end RFQ-to-PO lifecycle tracking, multi-vendor quote comparison, delivery milestone coordination, and supplier SLA monitoring.
+- **Global Logistics & Customs Hub (2024):** Air & sea freight forwarding, Bills of Entry (BOE), HS codes, and handled product approval documentation (SIRA, MOFA, MOIAT, DCAA, GCAA).
+
+## Interactive Website Features
+- **Recruiter View:** One-screen executive summary modal with verified KPIs, experience snapshot, core stack, and direct CV/contact links.
+- **Interactive Supply Chain (3D + 2D Fallback):** 6 clickable stages (Requirement, RFQ, Evaluation, Negotiation, PO, Delivery) mapped to verified work.
+- **Weighted Bid Comparison (Sample data):** 3 sample suppliers with live-rebalancing sliders (Price, Quality, Delivery totalling 100%) and transparent score formula.
+- **Supplier Scorecard (Sample data):** Animated KPI bars and quarterly SLA trend chart for 3 sample suppliers.
+- **Command Menu (Ctrl+K / Menu button):** Keyboard-navigable search to jump to sections, download CV, or contact.
+
+## Specialized Domain: Enterprise UAV & Drone Operations (Compact Section)
+- **Partner Role:** Authorized ASC Dealer Partner (DJI Enterprise product positioning, client demos & technical support)
+- **Systems:** DJI Dock 3 & Public Safety (training in autonomous dock operations & thermal inspection workflows)
+- **Compliance:** SIRA, MOFA, MOIAT, DCAA, GCAA product approval documentation & End-User Letters
+
+## Certifications & Credentials
+- DJI Dock 3 Training Certificate (DJI Enterprise)
+- Public Safety Solutions Engineer (Enterprise Solutions)
+- Valid UAE Driving License (Government of Dubai / RTA)
+- UAE Freelance Visa (UAE Authorities)
+
+## Downloadable Resumes (PDF)
+- Procurement Team Lead CV: https://mubashir.cinetrio.com/assets/resumes/mubashir-procurement.pdf
+- Drone Pilot CV: https://mubashir.cinetrio.com/assets/resumes/mubashir-drone-pilot.pdf
+- Logistics Coordinator CV: https://mubashir.cinetrio.com/assets/resumes/mubashir-logistics.pdf
