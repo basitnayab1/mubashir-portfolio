@@ -61,7 +61,7 @@ export default function ProjectCard({ project, index, onOpen }: { project: Proje
           <div className="relative z-10 flex items-center justify-between gap-3">
             <div className="flex items-center gap-2">
               <CinetrioGlyph className="h-5 w-auto shrink-0" />
-              <span className="text-[10px] font-bold tracking-[0.34em] text-bone/80">ORIGINAL</span>
+              <span className="text-[10px] font-bold tracking-[0.34em] text-bone/80">INITIATIVE</span>
             </div>
             <span className="shrink-0 rounded border border-white/30 px-2 py-0.5 text-[10px] font-bold text-bone">
               {project.year}

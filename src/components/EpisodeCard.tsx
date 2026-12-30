@@ -26,7 +26,7 @@ export default function EpisodeCard({ episode, index }: { episode: Episode; inde
             </div>
             <div className="absolute left-4 top-4 flex items-center gap-2">
               <span className="rounded bg-black/50 px-2 py-0.5 text-[10px] font-bold tracking-[0.2em] text-bone backdrop-blur">{season}</span>
-              <span className="text-[10px] font-bold tracking-[0.2em] text-bone/80">EPISODE {epNumber}</span>
+              <span className="text-[10px] font-bold tracking-[0.2em] text-bone/80">MILESTONE {epNumber}</span>
             </div>
             <h4 className="absolute bottom-4 left-4 right-4 font-display text-2xl leading-tight tracking-wide text-bone line-clamp-2 [transform:translateZ(30px)] sm:text-3xl">{episode.title}</h4>
           </div>

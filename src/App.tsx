@@ -17,6 +17,7 @@ import TopPicks from './components/TopPicks';
 import Skills from './components/Skills';
 import Achievements from './components/Achievements';
 import ResumeSection from './components/ResumeViewer';
+import DroneSection from './components/DroneSection';
 import FinalCTA from './components/FinalCTA';
 import { EASE } from './components/fx';
 
@@ -105,6 +106,7 @@ function Series() {
                 {sections[id]}
               </Scene>
             ))}
+            <DroneSection />
             <FinalCTA profileId={profileId} onReplay={() => setStage('opening')} />
           </main>
         </motion.div>

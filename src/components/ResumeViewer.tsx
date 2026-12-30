@@ -9,7 +9,7 @@ export default function ResumeSection({ onView, profileId }: { onView: () => voi
 
   return (
     <>
-      <SectionHeading kicker="Lead Spec Sheet" title={`${p.firstName}'s Dossier`} />
+      <SectionHeading kicker="Curriculum Vitae" title="CV &amp; Credentials" />
       <div className="gutter grid gap-10 lg:grid-cols-[minmax(0,1fr)_320px] lg:gap-14">
         <motion.div
           initial={{ opacity: 0, y: 60, rotateX: 10 }}
@@ -34,7 +34,7 @@ export default function ResumeSection({ onView, profileId }: { onView: () => voi
                 onClick={onView}
                 className="flex min-h-12 w-full items-center justify-center gap-2 rounded-md bg-bone px-6 text-[15px] font-bold text-ink transition hover:bg-white"
               >
-                ▶ View Full Dossier
+                ▶ View Full CV
               </button>
             </Magnetic>
             <Magnetic className="w-full">

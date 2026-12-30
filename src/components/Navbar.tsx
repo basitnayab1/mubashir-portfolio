@@ -2,7 +2,6 @@ import { useEffect, useState } from 'react';
 import { AnimatePresence, motion, useMotionValueEvent, useScroll } from 'framer-motion';
 import { sectionMeta, type ProfileId, type SectionId } from '../data/portfolio';
 import { useSmoothScroll } from '../hooks/smoothScroll';
-import { SeriesMark } from './Poster';
 import { ProfileAvatar } from './ProfileSelector';
 import { EASE } from './fx';
 
@@ -52,10 +51,9 @@ export default function Navbar({ order, profileId }: { order: SectionId[]; profi
         }`}
       >
         <div className="flex items-center gap-8 lg:gap-10">
-          {/* the studio logo always leads home to the agency site */}
-          <a href="https://cinetrio.com/" className="text-[22px]" aria-label="Cinetrio Studios home">
-            <SeriesMark />
-          </a>
+          <button type="button" onClick={() => go('top')} className="text-left font-display text-xl tracking-[0.18em] text-bone" aria-label="Scroll to top">
+            MUBASHIR MUNEER
+          </button>
           <nav className="hidden items-center gap-6 lg:flex" aria-label="Sections">
             <NavLink label="Home" active={active === 'top'} onClick={() => go('top')} />
             {order.map((id) => (

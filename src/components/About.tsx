@@ -9,7 +9,7 @@ export default function About({ profileId }: { profileId?: ProfileId }) {
 
   return (
     <>
-      <SectionHeading kicker="Lead Dossier" title={`About ${p.displayName}`} />
+      <SectionHeading kicker="Executive Summary" title={`About ${p.displayName}`} />
       <div className="gutter grid items-center gap-10 lg:grid-cols-[minmax(0,5fr)_minmax(0,6fr)] lg:gap-16">
         <motion.div
           className="mx-auto w-full max-w-md lg:max-w-none"
@@ -42,7 +42,7 @@ export default function About({ profileId }: { profileId?: ProfileId }) {
               <div className="absolute inset-x-0 bottom-0 h-1/3 bg-gradient-to-t from-black/90 to-transparent" />
               <div className="absolute bottom-5 left-5 right-5 flex items-end justify-between">
                 <div>
-                  <p className="text-[10px] font-bold tracking-[0.3em] text-crimson-2">SPECIALIST LEAD</p>
+                  <p className="text-[10px] font-bold tracking-[0.3em] text-crimson-2">PROCUREMENT TEAM LEAD</p>
                   <p className="font-display text-3xl leading-none text-bone">{p.displayName}</p>
                 </div>
                 <span className="rounded px-2 py-0.5 text-[10px] font-bold text-white" style={{ backgroundColor: p.color }}>

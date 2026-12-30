@@ -16,13 +16,13 @@ export default function Seasons({ profileId }: { profileId?: ProfileId }) {
   return (
     <>
       <SectionHeading
-        kicker={`${seasons.length} Seasons · Career Arc`}
-        title={`${p.firstName}'s Journey`}
-        aside={<p className="max-w-xs text-sm text-mist">Career milestones and specialized evolution told as streaming seasons.</p>}
+        kicker={`${seasons.length} Career Phases · Experience`}
+        title="Career Timeline"
+        aside={<p className="max-w-xs text-sm text-mist">Procurement leadership, tender execution, and UAE supply-chain progression.</p>}
       />
 
-      {/* season selector */}
-      <div className="rail gutter mb-8 flex gap-2 overflow-x-auto" role="tablist" aria-label="Seasons">
+      {/* phase selector */}
+      <div className="rail gutter mb-8 flex gap-2 overflow-x-auto" role="tablist" aria-label="Career phases">
         {seasons.map((s, i) => (
           <button
             key={s.number}
@@ -36,7 +36,7 @@ export default function Seasons({ profileId }: { profileId?: ProfileId }) {
             className={`relative shrink-0 rounded-full px-4 py-2.5 text-left transition ${i === safeIndex ? 'text-ink' : 'text-mist hover:text-bone'}`}
           >
             {i === safeIndex && <motion.span layoutId="season-pill" className="absolute inset-0 rounded-full bg-bone" transition={{ duration: 0.5, ease: EASE }} />}
-            <span className="relative block text-[10px] font-bold tracking-[0.24em]">SEASON {String(s.number).padStart(2, '0')}</span>
+            <span className="relative block text-[10px] font-bold tracking-[0.24em]">PHASE {String(s.number).padStart(2, '0')}</span>
             <span className="relative block whitespace-nowrap text-sm font-semibold">{s.title}</span>
           </button>
         ))}
@@ -52,11 +52,11 @@ export default function Seasons({ profileId }: { profileId?: ProfileId }) {
         >
           <div className="gutter mb-2 flex flex-wrap items-baseline gap-x-4 gap-y-1">
             <h3 className="font-display text-4xl tracking-wide text-bone sm:text-5xl">
-              <span className="text-outline mr-3">S{String(season.number).padStart(2, '0')}</span>
+              <span className="text-outline mr-3">P{String(season.number).padStart(2, '0')}</span>
               {season.title}
             </h3>
             <span className="text-sm text-mist">
-              {season.period} · {season.episodes.length} {season.episodes.length === 1 ? 'Episode' : 'Episodes'}
+              {season.period} · {season.episodes.length} {season.episodes.length === 1 ? 'Milestone' : 'Milestones'}
             </span>
           </div>
           <p className="gutter max-w-3xl text-[15px] leading-relaxed text-bone/75">{season.synopsis}</p>
