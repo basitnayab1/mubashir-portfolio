@@ -187,15 +187,15 @@ export default function Hero({ onRecruiterView, profileId }: { onPlay?: () => vo
         </motion.p>
 
         {/* 3 Key Results */}
-        <motion.div variants={item} className="mt-5 grid grid-cols-3 gap-2.5 sm:gap-3.5 max-w-xl">
+        <motion.div variants={item} className="mt-5 grid max-w-xl grid-cols-3 gap-2 sm:gap-3.5">
           {[
             { val: 'AED 25M+', label: '2026 Sales (Team of 6)' },
             { val: '~70–80%', label: 'Tender Win Rate' },
             { val: 'AED 3.5M', label: 'Largest Tender Won' },
           ].map((stat) => (
-            <div key={stat.label} className="rounded-xl border border-white/10 bg-ink-2/85 p-3 backdrop-blur">
-              <p className="font-display text-xl tracking-wide text-crimson-2 sm:text-3xl">{stat.val}</p>
-              <p className="mt-0.5 text-[11px] leading-snug text-mist sm:text-xs">{stat.label}</p>
+            <div key={stat.label} className="rounded-xl border border-white/10 bg-ink-2/85 p-2.5 backdrop-blur sm:p-3">
+              <p className="font-display text-lg tracking-wide text-crimson-2 sm:text-3xl">{stat.val}</p>
+              <p className="mt-0.5 text-[10px] leading-snug text-mist sm:text-xs">{stat.label}</p>
             </div>
           ))}
         </motion.div>

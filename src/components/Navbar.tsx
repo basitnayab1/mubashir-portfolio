@@ -50,8 +50,8 @@ export default function Navbar({ order, profileId, onOpenCommand }: { order: Sec
           solid || mobileNav ? 'bg-ink/80 backdrop-blur-xl' : 'bg-gradient-to-b from-black/80 to-transparent'
         }`}
       >
-        <div className="flex items-center gap-8 lg:gap-10">
-          <button type="button" onClick={() => go('top')} className="text-left font-display text-xl tracking-[0.18em] text-bone" aria-label="Scroll to top">
+        <div className="flex items-center gap-3 sm:gap-8 lg:gap-10">
+          <button type="button" onClick={() => go('top')} className="truncate text-left font-display text-base tracking-[0.12em] text-bone sm:text-xl sm:tracking-[0.18em]" aria-label="Scroll to top">
             MUBASHIR MUNEER
           </button>
           <nav className="hidden items-center gap-6 lg:flex" aria-label="Sections">

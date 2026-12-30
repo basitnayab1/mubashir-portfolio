@@ -200,7 +200,7 @@ export default function BidComparison() {
                   <div className="mt-4 h-2 w-full overflow-hidden rounded-full bg-white/10">
                     <div className="h-full rounded-full bg-crimson-2 transition-all duration-300" style={{ width: `${Math.min(100, s.total)}%` }} />
                   </div>
-                  <p className="mt-2.5 font-mono text-xs text-mist">
+                  <p className="mt-2.5 break-words font-mono text-xs text-mist">
                     ({s.scores.price} × {weights.price}%) + ({s.scores.quality} × {weights.quality}%) + ({s.scores.delivery} × {weights.delivery}%) ={' '}
                     <span className="font-semibold text-bone">
                       {s.pPart.toFixed(1)} + {s.qPart.toFixed(1)} + {s.dPart.toFixed(1)} = {s.total.toFixed(1)} / 100
