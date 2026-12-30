@@ -29,6 +29,7 @@ const ProjectModal = lazy(() => import('./components/ProjectModal'));
 const ResumeModal = lazy(() => import('./components/ResumeModal'));
 const RecruiterViewModal = lazy(() => import('./components/RecruiterViewModal'));
 const SupplierScorecard = lazy(() => import('./components/SupplierScorecard'));
+const CommandMenu = lazy(() => import('./components/CommandMenu'));
 
 type Stage = 'opening' | 'profiles' | 'home';
 
@@ -47,7 +48,19 @@ function Series() {
   const [project, setProject] = useState<Project | null>(null);
   const [resumeOpen, setResumeOpen] = useState(false);
   const [recruiterOpen, setRecruiterOpen] = useState(false);
+  const [commandOpen, setCommandOpen] = useState(false);
   const { scrollTo, lock, unlock } = useSmoothScroll();
+
+  useEffect(() => {
+    const onKey = (e: KeyboardEvent) => {
+      if ((e.ctrlKey || e.metaKey) && e.key.toLowerCase() === 'k') {
+        e.preventDefault();
+        setCommandOpen((v) => !v);
+      }
+    };
+    window.addEventListener('keydown', onKey);
+    return () => window.removeEventListener('keydown', onKey);
+  }, []);
 
   const currentProfile = mubashirViewerProfile;
   const order = currentProfile.order;
@@ -102,7 +115,7 @@ function Series() {
 
       {stage === 'home' && (
         <motion.div initial={{ opacity: 0, scale: 1.03, filter: 'blur(10px)' }} animate={{ opacity: 1, scale: 1, filter: 'blur(0px)' }} transition={{ duration: 1, ease: EASE }}>
-          <Navbar order={order} profileId={profileId} onSwitch={pickProfile} />
+          <Navbar order={order} profileId={profileId} onSwitch={pickProfile} onOpenCommand={() => setCommandOpen(true)} />
           <main>
             <Hero key={`hero-${profileId}`} onPlay={() => setPlaying(true)} onResume={() => setResumeOpen(true)} onRecruiterView={() => setRecruiterOpen(true)} profileId={profileId} />
             <ContinueWatching order={order} />
@@ -127,6 +140,16 @@ function Series() {
         <AnimatePresence>{project && <ProjectModal key="project" project={project} onClose={closeProject} onSwitch={setProject} />}</AnimatePresence>
         <AnimatePresence>{resumeOpen && <ResumeModal key={`resume-${profileId}`} profileId={profileId} onClose={closeResume} />}</AnimatePresence>
         <AnimatePresence>{recruiterOpen && <RecruiterViewModal key="recruiter" profileId={profileId} onClose={() => setRecruiterOpen(false)} />}</AnimatePresence>
+        <AnimatePresence>
+          {commandOpen && (
+            <CommandMenu
+              key="command"
+              profileId={profileId}
+              onClose={() => setCommandOpen(false)}
+              onOpenRecruiter={() => setRecruiterOpen(true)}
+            />
+          )}
+        </AnimatePresence>
       </Suspense>
     </LayoutGroup>
   );

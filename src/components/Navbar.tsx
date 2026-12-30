@@ -5,7 +5,7 @@ import { useSmoothScroll } from '../hooks/smoothScroll';
 import { ProfileAvatar } from './ProfileSelector';
 import { EASE } from './fx';
 
-export default function Navbar({ order, profileId }: { order: SectionId[]; profileId: ProfileId; onSwitch?: (id: ProfileId) => void }) {
+export default function Navbar({ order, profileId, onOpenCommand }: { order: SectionId[]; profileId: ProfileId; onSwitch?: (id: ProfileId) => void; onOpenCommand: () => void }) {
   const { scrollY } = useScroll();
   const [solid, setSolid] = useState(false);
   const [hidden, setHidden] = useState(false);
@@ -62,7 +62,16 @@ export default function Navbar({ order, profileId }: { order: SectionId[]; profi
           </nav>
         </div>
 
-        <div className="flex items-center gap-3">
+        <div className="flex items-center gap-2.5 sm:gap-3">
+          <button
+            type="button"
+            onClick={onOpenCommand}
+            aria-label="Open command menu (Ctrl+K)"
+            className="flex items-center gap-1.5 rounded-full border border-white/15 bg-white/5 px-3 py-1.5 text-xs font-semibold text-bone transition hover:border-crimson-2 hover:text-crimson-2"
+          >
+            <span>Menu</span>
+            <kbd className="hidden rounded bg-white/10 px-1.5 py-0.5 font-mono text-[10px] text-mist sm:inline">Ctrl+K</kbd>
+          </button>
           <button
             type="button"
             onClick={() => go('contact')}
