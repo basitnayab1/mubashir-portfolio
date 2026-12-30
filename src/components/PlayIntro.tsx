@@ -6,7 +6,7 @@ import { useScrollLock } from '../hooks/smoothScroll';
 import { useReducedMotionPref } from '../hooks/useMedia';
 import { EASE } from './fx';
 
-const SLIDE_MS = 3600;
+const SLIDE_MS = 2200;
 
 /**
  * "▶ Play Intro": cinematic highlight reel for the selected specialist lead.
@@ -23,7 +23,7 @@ export default function PlayIntro({ onClose, profileId }: { onClose: () => void;
 
   useEffect(() => {
     if (phase !== 'zoom') return;
-    const t = window.setTimeout(() => setPhase('reel'), 1700);
+    const t = window.setTimeout(() => setPhase('reel'), 900);
     return () => clearTimeout(t);
   }, [phase]);
 
@@ -63,7 +63,7 @@ export default function PlayIntro({ onClose, profileId }: { onClose: () => void;
 
   useEffect(() => {
     if (phase !== 'end') return;
-    const t = window.setTimeout(onClose, 1800);
+    const t = window.setTimeout(onClose, 1000);
     return () => clearTimeout(t);
   }, [phase, onClose]);
 
@@ -96,7 +96,7 @@ export default function PlayIntro({ onClose, profileId }: { onClose: () => void;
         className="absolute inset-0 flex items-end justify-center"
         initial={{ scale: 1, opacity: 1 }}
         animate={phase === 'zoom' ? { scale: [1, 1.08, 2.6], opacity: [0.9, 1, 0] } : { opacity: 0.1, scale: 1.25, filter: 'blur(4px)' }}
-        transition={{ duration: phase === 'zoom' ? 1.7 : 1.2, ease: [0.7, 0, 0.2, 1], times: phase === 'zoom' ? [0, 0.3, 1] : undefined }}
+        transition={{ duration: phase === 'zoom' ? 0.9 : 0.8, ease: [0.7, 0, 0.2, 1], times: phase === 'zoom' ? [0, 0.3, 1] : undefined }}
         style={{ transformOrigin: '50% 30%' }}
       >
         {p.turntable ? (
@@ -135,8 +135,18 @@ export default function PlayIntro({ onClose, profileId }: { onClose: () => void;
         </div>
       )}
 
+      {/* clear top-right skip button */}
+      <button
+        type="button"
+        onClick={onClose}
+        data-cursor="close"
+        className="absolute right-4 top-10 z-30 rounded-full border border-white/25 bg-black/50 px-4 py-1.5 text-[11px] font-bold tracking-[0.2em] text-bone backdrop-blur transition hover:border-white hover:bg-white/15 sm:right-10 sm:top-12"
+      >
+        SKIP INTRO ✕
+      </button>
+
       {/* reel */}
-      <div className="relative z-10 flex h-full items-center justify-center px-6 text-center">
+      <div className="relative z-10 flex h-full items-center justify-center px-5 text-center sm:px-6">
         <AnimatePresence mode="wait">
           {phase === 'reel' && (
             <motion.div
@@ -145,12 +155,12 @@ export default function PlayIntro({ onClose, profileId }: { onClose: () => void;
               initial={{ opacity: 0, scale: 1.06, filter: 'blur(14px)' }}
               animate={{ opacity: 1, scale: 1, filter: 'blur(0px)' }}
               exit={{ opacity: 0, scale: 0.96, filter: 'blur(10px)' }}
-              transition={{ duration: 0.7, ease: EASE }}
+              transition={{ duration: 0.5, ease: EASE }}
             >
-              <p className="mb-4 text-[11px] font-bold uppercase tracking-[0.5em] text-crimson-2 sm:text-xs">
+              <p className="mb-4 text-[11px] font-bold uppercase tracking-[0.22em] text-crimson-2 sm:text-xs sm:tracking-[0.5em]">
                 Episode {String(index + 1).padStart(2, '0')} · {slide.kicker}
               </p>
-              <h2 className="font-display leading-[0.88] text-bone" style={{ fontSize: 'clamp(3rem, 10vw, 8.5rem)' }}>
+              <h2 className="font-display leading-[0.88] text-bone" style={{ fontSize: 'clamp(2.4rem, 10vw, 8.5rem)' }}>
                 {slide.title}
               </h2>
               <div className="mt-6 space-y-2">

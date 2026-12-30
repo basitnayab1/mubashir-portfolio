@@ -41,7 +41,6 @@ function Series() {
   const [playing, setPlaying] = useState(false);
   const [project, setProject] = useState<Project | null>(null);
   const [resumeOpen, setResumeOpen] = useState(false);
-  const [toast, setToast] = useState<string | null>(null);
   const { scrollTo, lock, unlock } = useSmoothScroll();
 
   const currentProfile = mubashirViewerProfile;
@@ -69,12 +68,6 @@ function Series() {
   useEffect(() => {
     document.title = `${currentProfile.fullName} — ${currentProfile.role}`;
   }, [currentProfile.fullName, currentProfile.role]);
-
-  useEffect(() => {
-    if (!toast) return;
-    const t = window.setTimeout(() => setToast(null), 3200);
-    return () => clearTimeout(t);
-  }, [toast]);
 
   const closeIntro = useCallback(() => setPlaying(false), []);
   const closeProject = useCallback(() => setProject(null), []);
@@ -122,20 +115,6 @@ function Series() {
         <AnimatePresence>{project && <ProjectModal key="project" project={project} onClose={closeProject} onSwitch={setProject} />}</AnimatePresence>
         <AnimatePresence>{resumeOpen && <ResumeModal key={`resume-${profileId}`} profileId={profileId} onClose={closeResume} />}</AnimatePresence>
       </Suspense>
-
-      <AnimatePresence>
-        {toast && (
-          <motion.div
-            role="status"
-            className="glass fixed bottom-6 left-1/2 z-[150] w-[min(92vw,440px)] -translate-x-1/2 rounded-xl px-5 py-3 text-center text-sm font-semibold text-bone shadow-2xl"
-            initial={{ opacity: 0, y: 30 }}
-            animate={{ opacity: 1, y: 0 }}
-            exit={{ opacity: 0, y: 30 }}
-          >
-            {toast}
-          </motion.div>
-        )}
-      </AnimatePresence>
     </LayoutGroup>
   );
 }

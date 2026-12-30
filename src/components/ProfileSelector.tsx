@@ -11,15 +11,8 @@ export function ProfileAvatar({ id, size = 'lg' }: { id: ProfileId; size?: 'sm' 
   const p = id === 'mubashir' ? mubashirViewerProfile : (viewerProfiles.find((v) => v.id === id) || viewerProfiles[0]);
   const box = size === 'lg' ? 'h-24 w-24 sm:h-32 sm:w-32 md:h-36 md:w-36 rounded-2xl' : 'h-8 w-8 rounded-lg';
 
-  const glyph = p.glyph || (id === 'basit' ? '</>' : id === 'ahram' ? '✦' : id === 'faraz' ? '🛒' : '🛩️');
-  const gradient =
-    id === 'basit'
-      ? 'radial-gradient(circle at 50% 30%, #7a0f24, #1a0509 90%)'
-      : id === 'ahram'
-      ? 'radial-gradient(circle at 50% 30%, #4c1d95, #130324 90%)'
-      : id === 'faraz'
-      ? 'radial-gradient(circle at 50% 30%, #064e3b, #031c15 90%)'
-      : 'radial-gradient(circle at 50% 30%, #0369a1, #082f49 90%)';
+  const glyph = p.glyph || '🛩️';
+  const gradient = 'radial-gradient(circle at 50% 30%, #0369a1, #082f49 90%)';
 
   if (p.avatarImg) {
     return (
@@ -65,7 +58,7 @@ export default function ProfileSelector({ onPick }: { onPick: (id: ProfileId) =>
   const halos = hasWebGL();
   useEffect(() => {
     const onKey = (e: KeyboardEvent) => {
-      if (e.key === 'Escape') onPick('basit');
+      if (e.key === 'Escape') onPick('mubashir');
     };
     window.addEventListener('keydown', onKey);
     return () => window.removeEventListener('keydown', onKey);

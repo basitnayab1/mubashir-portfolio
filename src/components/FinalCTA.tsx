@@ -54,8 +54,8 @@ export default function FinalCTA({ onReplay, profileId }: { onReplay: () => void
         viewport={{ once: true, margin: '-10% 0px' }}
         transition={{ duration: 0.9, ease: EASE, delay: 0.2 }}
       >
-        <p className="font-sans text-2xl font-semibold tracking-[0.2em] text-bone sm:text-3xl">{p.displayName.toUpperCase()}</p>
-        <p className="mt-2 text-xs font-semibold tracking-[0.4em] text-mist sm:text-sm">{p.role.toUpperCase()}</p>
+        <p className="font-sans text-xl font-semibold tracking-[0.14em] text-bone sm:text-3xl sm:tracking-[0.2em]">{p.displayName.toUpperCase()}</p>
+        <p className="mt-2 text-[11px] font-semibold tracking-[0.18em] text-mist sm:text-sm sm:tracking-[0.4em]">{p.role.toUpperCase()}</p>
       </motion.div>
 
       <motion.div
