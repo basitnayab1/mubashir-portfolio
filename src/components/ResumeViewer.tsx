@@ -51,7 +51,7 @@ export default function ResumeSection({ onView, profileId }: { onView: () => voi
                 <a
                   href="/assets/resumes/mubashir-procurement.pdf"
                   download="Muhammad_Mubashir_Procurement.pdf"
-                  className="rounded border border-sky-400/40 bg-sky-500/10 px-3 py-2 text-center text-xs font-semibold text-sky-300 transition hover:bg-sky-500/20"
+                  className="rounded border border-[#c5a059]/45 bg-[#c5a059]/12 px-3 py-2 text-center text-xs font-semibold text-[#e6c88a] transition hover:bg-[#c5a059]/22"
                 >
                   📄 Download Procurement Resume (PDF)
                 </a>

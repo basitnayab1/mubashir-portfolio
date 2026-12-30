@@ -66,7 +66,7 @@ export default function Navbar({ order, profileId }: { order: SectionId[]; profi
           <button
             type="button"
             onClick={() => go('contact')}
-            className="hidden rounded-full border border-sky-400/40 bg-sky-500/10 px-4 py-1.5 text-xs font-semibold tracking-[0.14em] text-bone transition hover:border-sky-400 hover:bg-sky-500/20 hover:text-white sm:block"
+            className="hidden rounded-full border border-[#c5a059]/45 bg-[#c5a059]/10 px-4 py-1.5 text-xs font-semibold tracking-[0.14em] text-bone transition hover:border-[#d4af63] hover:bg-[#c5a059]/20 sm:block"
           >
             GET IN TOUCH
           </button>

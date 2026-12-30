@@ -23,7 +23,7 @@ export default function About({ profileId }: { profileId?: ProfileId }) {
               <div
                 className="absolute inset-0"
                 style={{
-                  background: `radial-gradient(80% 60% at 50% 30%, ${p.color}55, #14060a 60%, #07070a)`,
+                  background: `radial-gradient(80% 60% at 50% 30%, ${p.color}38, #111a2e 60%, #070b14)`,
                 }}
               />
               <div className="absolute inset-0 opacity-50 [background-image:repeating-linear-gradient(90deg,rgba(255,255,255,0.03)_0px,rgba(255,255,255,0.03)_1px,transparent_1px,transparent_28px)]" />

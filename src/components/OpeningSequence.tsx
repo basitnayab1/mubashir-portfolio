@@ -9,7 +9,7 @@ import { EASE, Magnetic } from './fx';
 const CinetrioCore = lazy(() => import('../three/CinetrioCore'));
 
 const CORE_LABELS: CoreLabel[] = [
-  { id: 'mubashir', ring: 0, sub: 'Procurement & UAV · Mubashir', title: 'Strategic Sourcing & Drones', color: '#0284c7', x: 50, y: 50, align: 'left' },
+  { id: 'mubashir', ring: 0, sub: 'Procurement & UAV · Mubashir', title: 'Strategic Sourcing & Tenders', color: '#c5a059', x: 50, y: 50, align: 'left' },
 ];
 
 /**
@@ -62,7 +62,7 @@ export default function OpeningSequence({ onDone }: { onDone: () => void }) {
       <motion.div
         aria-hidden
         className="absolute inset-0"
-        style={{ background: 'radial-gradient(60% 50% at 50% 55%, rgba(229,19,43,0.25), transparent 70%)' }}
+        style={{ background: 'radial-gradient(60% 50% at 50% 55%, rgba(182,141,64,0.2), transparent 70%)' }}
         initial={{ opacity: 0 }}
         animate={{ opacity: beat >= 2 ? [0, 0.9, 0.5, 1] : 0 }}
         transition={{ duration: 1.4 }}
@@ -146,7 +146,7 @@ export default function OpeningSequence({ onDone }: { onDone: () => void }) {
               data-cursor="play"
               onClick={onDone}
               tabIndex={beat >= 6 ? 0 : -1}
-              className="group flex items-center gap-3 rounded-full bg-bone px-9 py-4 font-sans text-base font-bold tracking-wide text-ink shadow-[0_0_60px_rgba(229,19,43,0.45)] transition hover:bg-white"
+              className="group flex items-center gap-3 rounded-full bg-bone px-9 py-4 font-sans text-base font-bold tracking-wide text-ink shadow-[0_0_50px_rgba(182,141,64,0.35)] transition hover:bg-white"
             >
               <span className="text-lg transition-transform group-hover:scale-125">▶</span> ENTER PORTFOLIO
             </button>

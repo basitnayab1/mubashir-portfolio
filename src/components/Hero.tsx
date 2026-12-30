@@ -83,7 +83,7 @@ export default function Hero({ onPlay, onResume, profileId }: { onPlay: () => vo
           className="absolute right-[-10%] top-[-10%] h-[90vh] w-[80vw] rounded-full blur-2xl lg:right-[-4%] lg:w-[60vw]"
           style={{ background: `radial-gradient(closest-side, ${p.color}44, ${p.color}10 55%, transparent)` }}
         />
-        <div className="absolute bottom-[-20%] left-[-10%] h-[70vh] w-[60vw] rounded-full bg-[radial-gradient(closest-side,rgba(90,20,120,0.2),transparent)] blur-2xl" />
+        <div className="absolute bottom-[-20%] left-[-10%] h-[70vh] w-[60vw] rounded-full bg-[radial-gradient(closest-side,rgba(20,35,70,0.35),transparent)] blur-2xl" />
       </motion.div>
       <Particles className="z-[1]" />
       <div aria-hidden className="absolute inset-0 z-[1] overflow-hidden">
@@ -111,7 +111,7 @@ export default function Hero({ onPlay, onResume, profileId }: { onPlay: () => vo
           {!scene3d && (
           <div
             aria-hidden
-            className="absolute bottom-[8%] left-1/2 h-[78%] w-[78%] -translate-x-1/2 rounded-full border shadow-[0_0_120px_rgba(229,19,43,0.35),inset_0_0_80px_rgba(229,19,43,0.18)]"
+            className="absolute bottom-[8%] left-1/2 h-[78%] w-[78%] -translate-x-1/2 rounded-full border shadow-[0_0_120px_rgba(182,141,64,0.24),inset_0_0_80px_rgba(182,141,64,0.12)]"
             style={{
               borderColor: `${p.color}40`,
               boxShadow: `0 0 120px ${p.color}44, inset 0 0 80px ${p.color}22`,
@@ -169,7 +169,7 @@ export default function Hero({ onPlay, onResume, profileId }: { onPlay: () => vo
 
       {/* readability gradients */}
       <div aria-hidden className="pointer-events-none absolute inset-x-0 top-[40svh] z-[3] h-[36svh] bg-gradient-to-b from-transparent via-ink/70 to-ink lg:hidden" />
-      <div aria-hidden className="pointer-events-none absolute inset-0 z-[3] hidden bg-[linear-gradient(90deg,var(--color-ink)_0%,rgba(7,7,10,0.7)_32%,transparent_58%)] lg:block" />
+      <div aria-hidden className="pointer-events-none absolute inset-0 z-[3] hidden bg-[linear-gradient(90deg,var(--color-ink)_0%,rgba(7,11,20,0.75)_32%,transparent_58%)] lg:block" />
       <div aria-hidden className="pointer-events-none absolute inset-x-0 bottom-0 z-[3] h-48 bg-gradient-to-t from-ink to-transparent" />
 
       {/* copy */}

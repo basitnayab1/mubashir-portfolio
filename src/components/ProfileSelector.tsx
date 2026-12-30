@@ -12,7 +12,7 @@ export function ProfileAvatar({ id, size = 'lg' }: { id: ProfileId; size?: 'sm' 
   const box = size === 'lg' ? 'h-24 w-24 sm:h-32 sm:w-32 md:h-36 md:w-36 rounded-2xl' : 'h-8 w-8 rounded-lg';
 
   const glyph = p.glyph || '🛩️';
-  const gradient = 'radial-gradient(circle at 50% 30%, #0369a1, #082f49 90%)';
+  const gradient = 'radial-gradient(circle at 50% 30%, #1a2744, #070b14 90%)';
 
   if (p.avatarImg) {
     return (

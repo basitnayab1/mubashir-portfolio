@@ -130,11 +130,11 @@ export interface MemberProfile {
   order: SectionId[];
 }
 
-const crimson: Palette = { from: '#24060b', via: '#6e0d1d', to: '#09070a', accent: '#ff3d5a' };
-const amber: Palette = { from: '#1c1003', via: '#6b3c06', to: '#0a0806', accent: '#ffb547' };
-const ocean: Palette = { from: '#04121f', via: '#0f4c6e', to: '#05080d', accent: '#4cc9ff' };
-const violet: Palette = { from: '#120822', via: '#3d1a6e', to: '#07060c', accent: '#b98bff' };
-const jade: Palette = { from: '#03150f', via: '#0d5a40', to: '#050a08', accent: '#46e3a8' };
+const crimson: Palette = { from: '#0b1222', via: '#1b2640', to: '#070b14', accent: '#c5a059' };
+const amber: Palette = { from: '#131624', via: '#2b2418', to: '#070b14', accent: '#d4af63' };
+const ocean: Palette = { from: '#0a1220', via: '#17253d', to: '#070b14', accent: '#c5a059' };
+const violet: Palette = { from: '#0d1324', via: '#1e2742', to: '#070b14', accent: '#d4af63' };
+const jade: Palette = { from: '#0a1320', via: '#182438', to: '#070b14', accent: '#c5a059' };
 
 export const agency = {
   name: 'MUHAMMAD MUBASHIR MUNEER',
@@ -187,7 +187,7 @@ export const viewerProfiles: {
     badge: 'PROCUREMENT',
     glyph: '◈',
     blurb: 'Strategic Sourcing, UAE Semi-Gov Tenders & Supply Chain',
-    color: '#0284c7',
+    color: '#c5a059',
     avatarImg: '/assets/mubashir-cutout-420.webp',
     order: ['about', 'originals', 'skills', 'picks', 'journey', 'moments', 'story'] as SectionId[],
   },
@@ -202,7 +202,7 @@ export const mubashirViewerProfile = {
   badge: 'PROCUREMENT',
   glyph: '◈',
   blurb: 'Strategic Sourcing, UAE Semi-Gov Tenders & Supply Chain',
-  color: '#0284c7',
+  color: '#c5a059',
   avatarImg: '/assets/mubashir-cutout-420.webp',
   order: ['about', 'originals', 'skills', 'picks', 'journey', 'moments', 'story'] as SectionId[],
 };
@@ -218,7 +218,7 @@ export const memberProfiles: Record<ProfileId, MemberProfile> = {
     role: 'Procurement Team Lead',
     badge: 'PROCUREMENT',
     glyph: '◈',
-    color: '#0284c7',
+    color: '#c5a059',
     tagline: ['Team of 6', 'AED 25M+ Sales in 2026', '70–80% Tender Win Rate', 'Largest Tender: AED 3.5M'],
     intro:
       'Procurement Team Lead at Technoai FZE LLC in Dubai, UAE, leading a team of 6 that achieved AED 25M+ in sales in 2026. Nearly 3 years of procurement experience in strategic sourcing, semi-government RFQ/tender operations (~70–80% win rate, largest tender AED 3.5M), Odoo ERP, and import/export compliance.',

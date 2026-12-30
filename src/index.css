@@ -1,14 +1,14 @@
 @import 'tailwindcss';
 
 @theme {
-  --color-ink: #07070a;
-  --color-ink-2: #0e0e13;
-  --color-ink-3: #16161d;
-  --color-crimson: #e5132b;
-  --color-crimson-2: #ff3d5a;
-  --color-bone: #f4f1ec;
-  --color-mist: #a7a6ad;
-  --color-smoke: #6d6c75;
+  --color-ink: #070b14;
+  --color-ink-2: #0d1322;
+  --color-ink-3: #141d32;
+  --color-crimson: #b68d40;
+  --color-crimson-2: #d4af63;
+  --color-bone: #f4f2ed;
+  --color-mist: #b8c0cc;
+  --color-smoke: #8692a6;
   --font-display: 'Bebas Neue', 'Oswald', Impact, sans-serif;
   --font-serif: 'Instrument Serif', Georgia, serif;
   --font-sans: 'Inter', ui-sans-serif, system-ui, -apple-system, sans-serif;
@@ -42,6 +42,8 @@ body {
   background: var(--color-ink);
   color: var(--color-bone);
   font-family: var(--font-sans);
+  font-size: 16px;
+  line-height: 1.65;
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;
   overflow-x: hidden;
@@ -64,9 +66,9 @@ body {
   inset: -50%;
   pointer-events: none;
   z-index: 90;
-  opacity: 0.055;
+  opacity: 0.035;
   background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='2' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
-  animation: grain 1.2s steps(6) infinite;
+  animation: grain 1.8s steps(6) infinite;
 }
 @keyframes grain {
   0% { transform: translate(0, 0); }
@@ -118,14 +120,14 @@ a:focus-visible {
 .light-streak {
   position: absolute;
   height: 1px;
-  background: linear-gradient(90deg, transparent, rgba(255, 90, 110, 0.9), transparent);
+  background: linear-gradient(90deg, transparent, rgba(212, 175, 99, 0.55), transparent);
   filter: blur(0.4px);
-  animation: streak 7s var(--ease-cine) infinite;
+  animation: streak 10s var(--ease-cine) infinite;
   opacity: 0;
 }
 @keyframes streak {
   0% { transform: translateX(-40%) scaleX(0.4); opacity: 0; }
-  15% { opacity: 0.9; }
+  15% { opacity: 0.65; }
   45% { transform: translateX(40%) scaleX(1); opacity: 0; }
   100% { opacity: 0; }
 }
@@ -134,12 +136,12 @@ a:focus-visible {
   to { background-position: 200% center; }
 }
 .shimmer-text {
-  background: linear-gradient(90deg, #f4f1ec 0%, #f4f1ec 40%, #ff8a9a 50%, #f4f1ec 60%, #f4f1ec 100%);
+  background: linear-gradient(90deg, #f4f2ed 0%, #f4f2ed 40%, #e6c88a 50%, #f4f2ed 60%, #f4f2ed 100%);
   background-size: 200% auto;
   -webkit-background-clip: text;
   background-clip: text;
   color: transparent;
-  animation: shimmer 6s linear infinite;
+  animation: shimmer 9s linear infinite;
 }
 
 @media (prefers-reduced-motion: reduce) {
