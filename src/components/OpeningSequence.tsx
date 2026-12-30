@@ -9,9 +9,7 @@ import { EASE, Magnetic } from './fx';
 const CinetrioCore = lazy(() => import('../three/CinetrioCore'));
 
 const CORE_LABELS: CoreLabel[] = [
-  { id: 'basit', ring: 0, sub: 'AI & Dev · Basit', title: 'Full-Stack & AI Systems', color: '#ff3d5a', x: 27, y: 47, align: 'left' },
-  { id: 'ahram', ring: 1, sub: 'Video & Motion · Ahram', title: 'Cinematic Media', color: '#b98bff', x: 73, y: 40, align: 'right' },
-  { id: 'faraz', ring: 2, sub: 'Business Growth · Faraz', title: 'Commerce & Clients', color: '#34d399', x: 72, y: 68, align: 'right' },
+  { id: 'mubashir', ring: 0, sub: 'Procurement & UAV · Mubashir', title: 'Strategic Sourcing & Drones', color: '#0284c7', x: 50, y: 50, align: 'left' },
 ];
 
 /**

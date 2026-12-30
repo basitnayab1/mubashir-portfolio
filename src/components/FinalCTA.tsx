@@ -1,6 +1,6 @@
 import { useRef } from 'react';
 import { motion, useScroll, useTransform } from 'framer-motion';
-import { agency, getProfile, type ProfileId } from '../data/portfolio';
+import { getProfile, type ProfileId } from '../data/portfolio';
 import { useSmoothScroll } from '../hooks/smoothScroll';
 import { EASE, Magnetic, Particles } from './fx';
 import { SeriesMark } from './Poster';
@@ -16,7 +16,7 @@ export default function FinalCTA({ onReplay, profileId }: { onReplay: () => void
 
   const ctas = [
     { label: `Work With ${p.firstName.split(' ')[0]}`, href: `mailto:${p.email}?subject=${encodeURIComponent(`Project inquiry for ${p.fullName}`)}`, primary: true, cursor: 'play' },
-    { label: 'Agency Inquiry', href: `mailto:${agency.email}?subject=${encodeURIComponent("Agency Inquiry - Creative & Tech Systems")}`, primary: false, cursor: 'link' },
+    { label: 'Download Resume', href: p.resumePdf ?? '/assets/resumes/mubashir-procurement.pdf', primary: false, cursor: 'link' },
     ...(p.links.linkedin ? [{ label: 'LinkedIn', href: p.links.linkedin, primary: false, cursor: 'link' }] : []),
     ...(p.links.github ? [{ label: 'GitHub', href: p.links.github, primary: false, cursor: 'link' }] : []),
   ];
@@ -100,7 +100,7 @@ export default function FinalCTA({ onReplay, profileId }: { onReplay: () => void
           <SeriesMark />
         </div>
         <p className="text-[11px] leading-relaxed text-smoke">
-          © {new Date().getFullYear()} {agency.name} — Dedicated Agency Leads: Basit Nayab (AI &amp; Dev) • Ahram Ali (Video &amp; Motion) • Muhammad Faraz (Business Development &amp; E-Commerce).
+          © {new Date().getFullYear()} {p.fullName} — {p.role}. All rights reserved.
         </p>
       </footer>
     </section>

@@ -141,32 +141,32 @@ const violet: Palette = { from: '#120822', via: '#3d1a6e', to: '#07060c', accent
 const jade: Palette = { from: '#03150f', via: '#0d5a40', to: '#050a08', accent: '#46e3a8' };
 
 export const agency = {
-  name: 'CINETRIO STUDIOS',
-  brandName: 'CINETRIO',
-  seriesTag: 'CINETRIO ORIGINAL',
-  originalLabel: 'A CINETRIO ORIGINAL',
-  tagline: ['Full-Stack & AI Systems', 'Video & Motion Design', 'E-Commerce Growth'],
+  name: 'MUHAMMAD MUBASHIR MUNEER',
+  brandName: 'MUBASHIR',
+  seriesTag: 'PROCUREMENT & ENTERPRISE UAV',
+  originalLabel: 'PORTFOLIO & DOSSIER',
+  tagline: ['Head of Procurement', 'DJI Enterprise UAV Pilot', 'UAE Semi-Gov Tenders'],
   intro:
-    'A specialized multi-disciplinary agency powered by three dedicated leads: Full Stack & Autonomous AI Engineering, Cinema-Grade Video & Motion Graphics, and Multi-Platform E-Commerce Growth across TikTok Shop, Amazon & eBay.',
-  email: 'hello@cinetrio.com',
+    'Head of Procurement and Certified DJI Enterprise Drone Pilot based in Dubai, UAE. Experienced in leading procurement teams achieving AED 20M in sales, securing high-value semi-government tenders with a 70–80% win rate, and deploying enterprise UAV solutions.',
+  email: 'mubashirmuneer1228@gmail.com',
   services: [
     {
-      title: 'Full Stack & AI Development',
-      lead: 'Basit Nayab',
-      desc: 'Autonomous AI Agents, Enterprise LLM Chatbots, Next.js / React Apps, and Scalable Backend Systems.',
-      tags: ['AI Agents', 'LLM', 'Chatbots', 'Full-Stack', 'React', 'Node.js', 'Python'],
+      title: 'Procurement & Strategic Sourcing',
+      lead: 'Muhammad Mubashir Muneer',
+      desc: 'End-to-end procurement cycles from RFQ to delivery, supplier negotiations, and cost control.',
+      tags: ['Strategic Sourcing', 'RFQs & RFPs', 'Vendor Management', 'Odoo ERP', 'Cost Reduction'],
     },
     {
-      title: 'Video, Motion & AI Content',
-      lead: 'Ahram Ali',
-      desc: 'Cinematic Video Editing, Motion Graphics, AI Video & Content Generation, and Graphic Design.',
-      tags: ['Video Editing', 'Motion Graphics', 'AI Content', 'Graphic Design', 'After Effects', 'Premiere'],
+      title: 'UAE Semi-Government Tenders',
+      lead: 'Muhammad Mubashir Muneer',
+      desc: 'Bidding, qualification, and execution for high-value tenders in Dubai with 70–80% win rate.',
+      tags: ['Tenders', 'Bidding', 'Contracts', 'Compliance', 'Dubai Semi-Gov'],
     },
     {
-      title: 'Business Development & E-Commerce Growth',
-      lead: 'Muhammad Faraz',
-      desc: 'Client Acquisition, Strategic Partnerships, and End-to-End TikTok Shop, Amazon FBA/FBM, and eBay Growth.',
-      tags: ['Business Development', 'Client Acquisition', 'Partnerships', 'TikTok Shop', 'Amazon FBA', 'eBay'],
+      title: 'Enterprise UAV & Drone Solutions',
+      lead: 'Muhammad Mubashir Muneer',
+      desc: 'DJI Enterprise certified drone operations, Dock 3 automation, public safety, and thermal inspection.',
+      tags: ['DJI Enterprise', 'Dock 3', 'UAV Pilot', 'SIRA & DCAA', 'Thermal Mapping'],
     },
   ],
 };
@@ -184,40 +184,16 @@ export const viewerProfiles: {
   order: SectionId[];
 }[] = [
   {
-    id: 'basit',
-    name: 'Basit Nayab',
-    fullName: 'Basit Nayab',
-    role: 'Full Stack Developer & AI Specialist',
-    badge: 'AI & DEV',
-    glyph: '</>',
-    blurb: 'Full-Stack, AI Chatbots, AI Agents & LLMs',
-    color: '#e5132b',
-    avatarImg: '/assets/basit-cutout.webp',
-    order: ['about', 'originals', 'skills', 'picks', 'journey', 'moments', 'story'],
-  },
-  {
-    id: 'ahram',
-    name: 'Ahram Ali',
-    fullName: 'Ahram Ali',
-    role: 'Video Editor & Motion Designer',
-    badge: 'CREATIVE',
-    glyph: '✦',
-    blurb: 'Video Editing, Motion Graphics & AI Content',
-    color: '#8b5cf6',
-    avatarImg: '/assets/ahram-cutout-420.webp',
-    order: ['originals', 'screenings', 'about', 'skills', 'picks', 'journey', 'moments', 'story'],
-  },
-  {
-    id: 'faraz',
-    name: 'Muhammad Faraz',
-    fullName: 'Muhammad Faraz',
-    role: 'Business Development & Growth Strategist',
-    badge: 'BIZ DEV',
-    glyph: '🛒',
-    blurb: 'Client Acquisition, Partnerships & E-Commerce Growth',
-    color: '#10b981',
-    avatarImg: '/assets/faraz-cutout-420.webp',
-    order: ['picks', 'originals', 'about', 'skills', 'journey', 'moments', 'story'],
+    id: 'mubashir' as ProfileId,
+    name: 'Muhammad Mubashir',
+    fullName: 'Muhammad Mubashir Muneer',
+    role: 'Head of Procurement & Certified Drone Pilot',
+    badge: 'PROCUREMENT & UAV',
+    glyph: '🛩️',
+    blurb: 'Strategic Sourcing, DJI Enterprise UAV & Logistics',
+    color: '#0284c7',
+    avatarImg: '/assets/mubashir-cutout-420.webp',
+    order: ['about', 'originals', 'skills', 'picks', 'journey', 'moments', 'story'] as SectionId[],
   },
 ];
 
@@ -1670,21 +1646,21 @@ export const memberProfiles: Record<ProfileId, MemberProfile> = {
   },
 };
 
-/** Helper to retrieve a specific member profile, falling back to Basit */
+/** Helper to retrieve a specific member profile, falling back to Mubashir */
 export function getProfile(id?: ProfileId | null): MemberProfile {
   if (id && memberProfiles[id]) {
     return memberProfiles[id];
   }
-  return memberProfiles.basit;
+  return memberProfiles.mubashir;
 }
 
 /** Global default exports for backward compatibility */
-export const profile = memberProfiles.basit;
-export const projects = memberProfiles.basit.projects;
+export const profile = memberProfiles.mubashir;
+export const projects = memberProfiles.mubashir.projects;
 
-/** The profile a project belongs to (falls back to Basit). */
+/** The profile a project belongs to (falls back to Mubashir). */
 export function ownerOfProject(projectId: string): MemberProfile {
-  return Object.values(memberProfiles).find((m) => m.projects.some((p) => p.id === projectId)) ?? memberProfiles.basit;
+  return Object.values(memberProfiles).find((m) => m.projects.some((p) => p.id === projectId)) ?? memberProfiles.mubashir;
 }
 
 /** Resolve a project's video ids to the screenings they refer to. */
@@ -1692,15 +1668,15 @@ export function projectVideos(project: Project): Screening[] {
   const all = ownerOfProject(project.id).screenings?.flatMap((s) => s.videos) ?? [];
   return (project.videos ?? []).map((id) => all.find((v) => v.id === id)).filter((v): v is Screening => Boolean(v));
 }
-export const achievements = memberProfiles.basit.achievements;
-export const certifications = memberProfiles.basit.certifications;
-export const skillCategories = memberProfiles.basit.skillCategories;
-export const skillEvidence = memberProfiles.basit.skillEvidence;
-export const seasons = memberProfiles.basit.seasons;
-export const topPicks = memberProfiles.basit.topPicks;
-export const introSlides = memberProfiles.basit.introSlides;
-export const education = memberProfiles.basit.education;
-export const experience = memberProfiles.basit.experience;
+export const achievements = memberProfiles.mubashir.achievements;
+export const certifications = memberProfiles.mubashir.certifications;
+export const skillCategories = memberProfiles.mubashir.skillCategories;
+export const skillEvidence = memberProfiles.mubashir.skillEvidence;
+export const seasons = memberProfiles.mubashir.seasons;
+export const topPicks = memberProfiles.mubashir.topPicks;
+export const introSlides = memberProfiles.mubashir.introSlides;
+export const education = memberProfiles.mubashir.education;
+export const experience = memberProfiles.mubashir.experience;
 
 export const sectionMeta: Record<SectionId, { nav: string; card: string; meta: string; palette: Palette }> = {
   about: { nav: 'About', card: 'Lead Profile', meta: 'Background & Expertise', palette: violet },

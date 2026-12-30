@@ -1,6 +1,6 @@
 import { lazy, Suspense, useCallback, useEffect, useState, type ReactNode } from 'react';
 import { AnimatePresence, LayoutGroup, motion } from 'framer-motion';
-import { viewerProfiles, mubashirViewerProfile, type ProfileId, type Project, type SectionId } from './data/portfolio';
+import { mubashirViewerProfile, type ProfileId, type Project, type SectionId } from './data/portfolio';
 import { SmoothScrollProvider, useSmoothScroll } from './hooks/smoothScroll';
 import CustomCursor from './components/CustomCursor';
 import OpeningSequence from './components/OpeningSequence';
@@ -19,7 +19,6 @@ import Achievements from './components/Achievements';
 import ResumeSection from './components/ResumeViewer';
 import FinalCTA from './components/FinalCTA';
 import { EASE } from './components/fx';
-import { isStudioDomain, profileFromHostname, profileUrl } from './domain';
 
 // Overlays are only needed on demand — split them out of the first load.
 const PlayIntro = lazy(() => import('./components/PlayIntro'));
@@ -27,32 +26,6 @@ const ProjectModal = lazy(() => import('./components/ProjectModal'));
 const ResumeModal = lazy(() => import('./components/ResumeModal'));
 
 type Stage = 'opening' | 'profiles' | 'home';
-
-const STORAGE_KEY = 'cinetrio-series-profile';
-
-function getUrlProfile(): ProfileId | null {
-  try {
-    const params = new URLSearchParams(window.location.search);
-    const q = params.get('profile');
-    if (q === 'mubashir' || q === 'basit' || q === 'ahram' || q === 'faraz') {
-      return q as ProfileId;
-    }
-  } catch {
-    /* ignore */
-  }
-  return null;
-}
-
-function readStoredProfile(): ProfileId | null {
-  const urlP = getUrlProfile();
-  if (urlP) return urlP;
-  try {
-    const v = sessionStorage.getItem(STORAGE_KEY);
-    return (v === 'mubashir' || viewerProfiles.some((p) => p.id === v)) ? (v as ProfileId) : null;
-  } catch {
-    return null;
-  }
-}
 
 export default function App() {
   return (
@@ -63,26 +36,15 @@ export default function App() {
 }
 
 function Series() {
-  const urlProfile = getUrlProfile();
-  const domainProfile = profileFromHostname(window.location.hostname);
-  const studioDomain = isStudioDomain(window.location.hostname);
-  const stored = studioDomain ? null : readStoredProfile();
-
-  const isMubashirEnv =
-    window.location.hostname.includes('mubashir') ||
-    urlProfile === 'mubashir' ||
-    domainProfile === 'mubashir';
-
-  const activeProfile = isMubashirEnv ? 'mubashir' : (urlProfile ?? domainProfile ?? stored ?? 'basit');
-  const [stage, setStage] = useState<Stage>(isMubashirEnv || urlProfile || domainProfile || stored ? 'home' : 'opening');
-  const [profileId, setProfileId] = useState<ProfileId>(activeProfile);
+  const [stage, setStage] = useState<Stage>('home');
+  const [profileId, setProfileId] = useState<ProfileId>('mubashir');
   const [playing, setPlaying] = useState(false);
   const [project, setProject] = useState<Project | null>(null);
   const [resumeOpen, setResumeOpen] = useState(false);
   const [toast, setToast] = useState<string | null>(null);
   const { scrollTo, lock, unlock } = useSmoothScroll();
 
-  const currentProfile = profileId === 'mubashir' ? mubashirViewerProfile : (viewerProfiles.find((p) => p.id === profileId) || viewerProfiles[0]);
+  const currentProfile = mubashirViewerProfile;
   const order = currentProfile.order;
 
   useEffect(() => {
@@ -92,34 +54,21 @@ function Series() {
   }, [stage, lock, unlock]);
 
   const pickProfile = useCallback(
-    (id: ProfileId) => {
-      if (studioDomain || domainProfile) {
-        window.location.assign(profileUrl(id));
-        return;
-      }
-      setProfileId(id);
-      try {
-        sessionStorage.setItem(STORAGE_KEY, id);
-      } catch {
-        /* storage unavailable — profile simply won't persist */
-      }
+    (_id?: ProfileId) => {
+      setProfileId('mubashir');
       if (stage !== 'home') {
         window.scrollTo(0, 0);
         setStage('home');
       } else {
-        const p = viewerProfiles.find((v) => v.id === id) || viewerProfiles[0];
-        setToast(`Now exploring ${p.name} — ${p.role}`);
         scrollTo(0, { offset: 0 });
       }
     },
-    [stage, scrollTo, studioDomain, domainProfile],
+    [stage, scrollTo],
   );
 
   useEffect(() => {
-    document.title = domainProfile
-      ? `${currentProfile.name} — Cinetrio Studios`
-      : 'Cinetrio Studios — The Series';
-  }, [domainProfile, currentProfile.name]);
+    document.title = `${currentProfile.fullName} — ${currentProfile.role}`;
+  }, [currentProfile.fullName, currentProfile.role]);
 
   useEffect(() => {
     if (!toast) return;
@@ -148,7 +97,7 @@ function Series() {
       <CustomCursor />
 
       <AnimatePresence>
-        {stage === 'opening' && <OpeningSequence key="opening" onDone={() => setStage('profiles')} />}
+        {stage === 'opening' && <OpeningSequence key="opening" onDone={() => setStage('home')} />}
         {stage === 'profiles' && <ProfileSelector key="profiles" onPick={pickProfile} />}
       </AnimatePresence>
 
