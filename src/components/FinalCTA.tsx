@@ -5,7 +5,7 @@ import { useSmoothScroll } from '../hooks/smoothScroll';
 import { EASE, Magnetic, Particles } from './fx';
 import { SeriesMark } from './Poster';
 
-export default function FinalCTA({ onReplay, profileId }: { onReplay: () => void; profileId?: ProfileId }) {
+export default function FinalCTA({ profileId }: { onReplay?: () => void; profileId?: ProfileId }) {
   const ref = useRef<HTMLElement>(null);
   const p = getProfile(profileId);
   const { scrollTo } = useSmoothScroll();
@@ -15,8 +15,8 @@ export default function FinalCTA({ onReplay, profileId }: { onReplay: () => void
   const opacity = useTransform(scrollYProgress, [0.1, 0.9], [0, 1]);
 
   const ctas = [
-    { label: `Work With ${p.firstName.split(' ')[0]}`, href: `mailto:${p.email}?subject=${encodeURIComponent(`Project inquiry for ${p.fullName}`)}`, primary: true, cursor: 'play' },
-    { label: 'Download Resume', href: p.resumePdf ?? '/assets/resumes/mubashir-procurement.pdf', primary: false, cursor: 'link' },
+    { label: 'Contact Me', href: `mailto:${p.email}?subject=${encodeURIComponent(`Procurement inquiry for ${p.fullName}`)}`, primary: true, cursor: 'play' },
+    { label: 'Download CV', href: p.resumePdf ?? '/assets/resumes/mubashir-procurement.pdf', download: 'Muhammad_Mubashir_Procurement.pdf', primary: false, cursor: 'link' },
     ...(p.links.linkedin ? [{ label: 'LinkedIn', href: p.links.linkedin, primary: false, cursor: 'link' }] : []),
     ...(p.links.github ? [{ label: 'GitHub', href: p.links.github, primary: false, cursor: 'link' }] : []),
   ];
@@ -38,13 +38,13 @@ export default function FinalCTA({ onReplay, profileId }: { onReplay: () => void
         whileInView={{ opacity: 1 }}
         viewport={{ once: true }}
       >
-        The Next Chapter
+        Get In Touch
       </motion.p>
       <motion.h2
         className="relative font-display leading-[0.85] text-bone"
         style={{ fontSize: 'clamp(3.4rem, 13vw, 12rem)', letterSpacing: spacing, filter: blur, opacity }}
       >
-        LET&apos;S BUILD.
+        LET&apos;S CONNECT.
       </motion.h2>
 
       <motion.div
@@ -54,7 +54,7 @@ export default function FinalCTA({ onReplay, profileId }: { onReplay: () => void
         viewport={{ once: true, margin: '-10% 0px' }}
         transition={{ duration: 0.9, ease: EASE, delay: 0.2 }}
       >
-        <p className="font-sans text-xl font-semibold tracking-[0.14em] text-bone sm:text-3xl sm:tracking-[0.2em]">{p.displayName.toUpperCase()}</p>
+        <p className="font-sans text-xl font-semibold tracking-[0.14em] text-bone sm:text-3xl sm:tracking-[0.2em]">MUBASHIR MUNEER</p>
         <p className="mt-2 text-[11px] font-semibold tracking-[0.18em] text-mist sm:text-sm sm:tracking-[0.4em]">{p.role.toUpperCase()}</p>
       </motion.div>
 
@@ -70,6 +70,7 @@ export default function FinalCTA({ onReplay, profileId }: { onReplay: () => void
             <Magnetic>
               <a
                 href={c.href}
+                download={'download' in c ? c.download : undefined}
                 target={c.href.startsWith('http') ? '_blank' : undefined}
                 rel={c.href.startsWith('http') ? 'noreferrer' : undefined}
                 data-cursor={c.cursor}
@@ -89,9 +90,6 @@ export default function FinalCTA({ onReplay, profileId }: { onReplay: () => void
       <div className="relative mt-16 flex flex-wrap justify-center gap-6 text-xs font-semibold tracking-[0.24em] text-smoke">
         <button type="button" onClick={() => scrollTo(0, { offset: 0 })} className="hover:text-bone">
           ↺ TOP OF PAGE
-        </button>
-        <button type="button" onClick={onReplay} className="hover:text-bone">
-          ▶ REPLAY INTRO
         </button>
       </div>
 
